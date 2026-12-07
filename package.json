@@ -1,7 +1,7 @@
 {
   "name": "synapse-framework",
   "version": "0.7.1",
-  "description": "Synapse documentation framework - monorepo with CLI, site generator, and MCP server",
+  "description": "Synapse documentation framework - monorepo with CLI, schemas, and site generator",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -18,8 +18,7 @@
   },
   "devDependencies": {
     "@millstone/synapse-cli": "*",
-    "@millstone/synapse-site": "*",
-    "@millstone/synapse-context-mcp": "*"
+    "@millstone/synapse-site": "*"
   },
   "engines": {
     "node": ">=20.0.0"

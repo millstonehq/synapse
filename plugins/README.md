@@ -11,8 +11,7 @@ synapse/ (the marketplace)
 ├── plugins/
 │   └── docs/                         # Documentation authoring
 ├── packages/
-│   ├── cli/                          # Synapse CLI tool
-│   └── context-mcp/                  # Context MCP server
+│   └── cli/                          # Synapse CLI tool
 └── content/                          # Documentation content
 ```
 
