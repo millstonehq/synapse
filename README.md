@@ -68,7 +68,6 @@ This monorepo contains the following packages:
 | [@millstone/synapse-cli](packages/cli/) | CLI for validation, formatting, scaffolding, and PDF generation |
 | [@millstone/synapse-schemas](packages/schemas/) | JSON Schema definitions for frontmatter, body grammars, and plugins |
 | [@millstone/synapse-site](packages/site/) | Quartz 4 static site generator configuration |
-| [@millstone/synapse-context-mcp](packages/context-mcp/) | MCP server for AI-assisted documentation |
 | [synapse-capabilities](packages/capabilities/) | Python capability discovery, flow planning, and evidence coverage engine |
 
 The optional [capability engine](packages/capabilities/) is a standalone Python

@@ -4,8 +4,8 @@ Audit date: 2026-09-06.
 
 The root npm audit originally reported 66 vulnerable packages (8 critical,
 38 high, 14 moderate, 6 low). Compatible upgrades and removal of the unused
-Continue integration reduced the result to zero. Independent CLI, context-MCP,
-and site lockfiles also audit clean. Continue removal deleted 779 installed
+Continue integration reduced the result to zero. Independent CLI and site
+lockfiles also audit clean. Continue removal deleted 779 installed
 packages and the associated indexing, embedding, bundling, and native assets.
 No dependency overrides remain in the main workspaces.
 
@@ -32,8 +32,6 @@ npm audit
 npm audit --prefix packages/site/quartz
 npm run check:types -w packages/cli
 npm test -w packages/cli -- --runInBand
-npm run check:types -w packages/context-mcp
-npm test -w packages/context-mcp
 ```
 
 The capability package's complete pinned optional dependency set was exported

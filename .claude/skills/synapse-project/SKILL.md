@@ -101,17 +101,16 @@ Create `schemas/body-grammars/custom/my-type.body-grammar.json`:
 
 ## Monorepo Structure
 
-The Synapse monorepo contains four publishable packages:
+The Synapse monorepo contains three publishable packages:
 
 ```
 packages/
   cli/          → @millstone/synapse-cli        (main CLI tool)
   schemas/      → @millstone/synapse-schemas    (frontmatter + body-grammar schemas)
-  context-mcp/  → @millstone/synapse-context-mcp (MCP server for context)
   site/         → @millstone/synapse-site       (static site generator)
 ```
 
-All packages use lock-step versioning — same version number across all four.
+All packages use lock-step versioning — same version number across all three.
 
 ### Version Bumping
 
@@ -119,15 +118,14 @@ All packages use lock-step versioning — same version number across all four.
 ./scripts/bump-version.sh <new-version>
 ```
 
-Updates version in all four `package.json` files plus root.
+Updates version in all three `package.json` files plus root.
 
 ### Publishing
 
 The GitHub Actions workflow (`.github/workflows/publish.yml`) publishes packages in dependency order:
 1. `@millstone/synapse-schemas` (no deps)
 2. `@millstone/synapse-cli` (depends on schemas)
-3. `@millstone/synapse-context-mcp`
-4. `@millstone/synapse-site`
+3. `@millstone/synapse-site`
 
 Triggered by version tags (`v*.*.*`) or manual workflow_dispatch with dry-run option.
 

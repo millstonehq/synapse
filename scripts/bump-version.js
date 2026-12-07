@@ -17,7 +17,6 @@ const PACKAGE_PATHS = [
   'package.json',
   'packages/schemas/package.json',
   'packages/cli/package.json',
-  'packages/context-mcp/package.json',
   'packages/site/package.json',
 ];
 

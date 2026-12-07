@@ -4,7 +4,7 @@ set -euo pipefail
 VERSION=${1:?Usage: bump-version.sh <version>}
 
 # Update all packages
-for pkg in packages/schemas packages/cli packages/context-mcp packages/site; do
+for pkg in packages/schemas packages/cli packages/site; do
   jq --arg v "$VERSION" '.version = $v' "$pkg/package.json" > tmp.json && mv tmp.json "$pkg/package.json"
   echo "Updated $pkg to $VERSION"
 done

@@ -153,20 +153,6 @@ jobs:
       - name: Test CLI help command
         run: synapse --help
 
-  test-context-mcp:
-    name: Test context MCP package
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run check:types -w packages/context-mcp
-      - run: npm run build -w packages/context-mcp
-      - run: npm test -w packages/context-mcp
-
   validate-docs:
     name: Validate Documentation
     needs: test-cli
@@ -264,7 +250,7 @@ jobs:
 
   publish:
     name: Publish to NPM
-    needs: [test-cli, test-context-mcp, validate-docs]
+    needs: [test-cli, validate-docs]
     # Also runs on workflow_dispatch so a release can be kicked off by hand.
     # Pushes to main have not been reliably triggering this workflow (0.7.2
     # merged to main and produced no run at all), which left a merged version
@@ -314,13 +300,12 @@ jobs:
       - name: Install dependencies
         if: steps.check.outputs.needs_publish == 'true'
         run: |
-          npm ci -w packages/schemas -w packages/cli -w packages/context-mcp -w packages/site --ignore-scripts
+          npm ci -w packages/schemas -w packages/cli -w packages/site --ignore-scripts
 
       - name: Build packages for publishing
         if: steps.check.outputs.needs_publish == 'true'
         run: |
           npm run build -w packages/cli
-          npm run build -w packages/context-mcp
 
       - name: Publish @millstone/synapse-schemas
         if: steps.check.outputs.needs_publish == 'true'
@@ -330,11 +315,6 @@ jobs:
       - name: Publish @millstone/synapse-cli
         if: steps.check.outputs.needs_publish == 'true'
         working-directory: packages/cli
-        run: npm publish --provenance --access public
-
-      - name: Publish @millstone/synapse-context-mcp
-        if: steps.check.outputs.needs_publish == 'true'
-        working-directory: packages/context-mcp
         run: npm publish --provenance --access public
 
       - name: Publish @millstone/synapse-site
